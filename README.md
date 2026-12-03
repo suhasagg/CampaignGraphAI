@@ -2,6 +2,10 @@
 
 **Counterfactual marketing intelligence for Experience Cloud-style ecosystems.** Independent reference implementation; not affiliated with Adobe. Explore hypothetical interventions using a graph of audiences, channels, campaigns, creatives, journeys, experiments and policies. Compare paired synthetic outcomes, inspect the evidence trail, and approve a proposed analysis without activating campaigns.
 
+## Product architecture at a glance
+
+![CampaignGraph AI system architecture](docs/graphics/architecture.svg)
+
 ## What is implemented
 
 - Persistent multi-tenant SQLite property graph with bounded transactional imports and provenance.
@@ -45,6 +49,18 @@ curl -s http://localhost:8000/api/simulations \
 ```
 
 This scenario shifts $6,000 from paid search into email, keeps total media spend at $30,000, and tests an offer creative with an email-first journey. Results depend on synthetic assumptions. The question is retrieval context only: numerical interventions come from the explicit scenario fields, not automatic natural-language interpretation.
+
+## Simulation visualizations
+
+![Synthetic counterfactual simulation and baseline versus proposed budget allocation](docs/graphics/simulation.svg)
+
+Example output from 2,000 paired synthetic Monte Carlo draws. The displayed revenue and conversion changes are modelled, not observed causal lift or a validated forecast.
+
+## Campaign knowledge graph
+
+![Selected campaign knowledge graph relationships](docs/graphics/knowledge-graph.svg)
+
+The diagram shows selected actual relationships from `app/seed.py`, including campaign targets, creative and journey usage, illustrative holdout evidence, and channel consent restrictions.
 
 ## Architecture
 
