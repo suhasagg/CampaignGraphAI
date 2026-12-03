@@ -119,44 +119,86 @@ docs/              Architecture and operating guidance
 
 This is a production-oriented reference implementation, not a certified enterprise deployment. No actual Adobe credentials or real campaign data are included. Simulation parameters are hypothetical, not calibrated; causal effects are not identified. Graph retrieval uses an in-process graph snapshot and TF-IDF, with optional remote embedding retrieval for small graphs (up to 256 nodes); the full graph is bounded but not intended for large-scale CDP workloads. The agents are specialized deterministic workflows by default, not unrestricted autonomous LLM agents. Optional remote LLM text is not guaranteed factually entailed by cited evidence. Review policy is illustrative and fixed in code. Production authentication, rate limiting, data retention, monitoring, secrets management, load testing, calibrated causal inference and integration validation remain required. Local verification: core tests executed; native LangGraph/API tests skipped in the authoring environment because the dependency was unavailable. CI is configured to run these once dependencies are installed.
 
-## Google Ads applicability — proposed reference design
+## Google Ads engineering — repository-specific visual design gallery
 
-![Google Ads campaign scenario lab: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed Google Ads adaptation. The following ten diagrams are independent design proposals, not claims of implemented Google connectors or measured performance. Conceptual data inputs: Google Ads campaign reports, GA4 conversion aggregates, BigQuery scenario inputs.
 
-Compare spend shifts and hypothetical outcomes; assumptions are not causal proof. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
+### 01. Scenario compiler
 
-## Google Ads engineering — detailed visual reference gallery
+![CampaignGraphAI: Scenario compiler](docs/graphics/google-ads/01-system-architecture.svg)
 
-Eight conceptual diagrams describe proposed Google Ads adaptations, not deployed functionality, benchmark results or affiliation.
+**What this graphic shows:** Pin the baseline revision and validate budget, channel and intervention assumptions. Use identical random draws to compare counterfactual outcomes.
 
-### End-to-end reference architecture
+**Reading the diagram:** Baseline campaign → intervention budget → channel constraints → seeded draws → scenario report. The flow represents proposed processing or decision dependencies, not external API execution.
 
-![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+### 02. Campaign causal-assumption graph
 
-### Typed advertising knowledge graph
+![CampaignGraphAI: Campaign causal-assumption graph](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+**What this graphic shows:** Connect campaign to channel, audience overlap and creative multipliers. These are modeling relationships and assumptions, not causal relationships learned from Google data.
 
-### Bounded multi-agent reasoning
+**Reading the diagram:** Campaign · Channel · Audience overlap · Creative · Journey · Outcome. Links are conceptual associations; use the accompanying text for direction and semantics.
 
-![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+### 03. Specialist scenario orchestration
 
-### Data ingestion and freshness
+![CampaignGraphAI: Specialist scenario orchestration](docs/graphics/google-ads/03-agent-workflow.svg)
 
-![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+**What this graphic shows:** Parallel evidence checks and bounded retrieval prepare inputs for deterministic simulation. The language model may explain but must not determine numeric outputs.
 
-### Security and human approval
+**Reading the diagram:** Scenario request → graph specialist / parallel alternative: assumptions specialist / parallel alternative: policy specialist → simulator → evaluator. The flow represents proposed processing or decision dependencies, not external API execution.
 
-![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+### 04. Paired Monte Carlo model
 
-### GraphRAG evaluation and SLO plan
+![CampaignGraphAI: Paired Monte Carlo model](docs/graphics/google-ads/04-data-pipeline.svg)
 
-![GraphRAG evaluation and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+**What this graphic shows:** Shared random draws reduce variance in comparisons. Report distributions and uncertainty instead of a single guaranteed ROAS estimate.
 
-### Advertising decision walkthrough
+**Reading the diagram:** Common seed → baseline draws / parallel alternative: intervention draws → paired delta → quantiles. The flow represents proposed processing or decision dependencies, not external API execution.
 
-![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+### 05. Spend-response sensitivity
 
-### Google Cloud deployment blueprint
+![CampaignGraphAI: Spend-response sensitivity](docs/graphics/google-ads/05-governance.svg)
 
-![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
+**What this graphic shows:** The simulator uses saturating response and overlap/fatigue assumptions. Stress-test parameters rather than interpreting a synthetic curve as calibrated auction behavior.
+
+**Reading the diagram:** Spend cap → saturation curve → overlap adjustment → fatigue multiplier → modeled conversions. The flow represents proposed processing or decision dependencies, not external API execution.
+
+### 06. Scenario verification
+
+![CampaignGraphAI: Scenario verification](docs/graphics/google-ads/06-evaluation.svg)
+
+**What this graphic shows:** Independent reviewers inspect reproducible metrics and evidence. Approval records an analysis decision only, never a live campaign activation.
+
+**Reading the diagram:** Snapshot hash → replay draws → recompute revenue → check citations → approve analysis. The flow represents proposed processing or decision dependencies, not external API execution.
+
+### 07. Channel budget shift walkthrough
+
+![CampaignGraphAI: Channel budget shift walkthrough](docs/graphics/google-ads/07-use-case.svg)
+
+**What this graphic shows:** Illustrative budget redistribution is conditional on explicit response assumptions. Do not equate the modeled result with actual Smart Bidding behavior.
+
+**Reading the diagram:** Search baseline → proposed shift → Performance Max scenario → compare contribution → human review. The flow represents proposed processing or decision dependencies, not external API execution.
+
+### 08. Campaign reporting integration
+
+![CampaignGraphAI: Campaign reporting integration](docs/graphics/google-ads/08-cloud-deployment.svg)
+
+**What this graphic shows:** A read-only adapter would reconcile account timezone, cost micros, currency and conversion definitions before populating scenario inputs.
+
+**Reading the diagram:** GAQL campaign aggregate → date/currency normalization → BigQuery scenarios → conversion aggregates → scenario store. The flow represents proposed processing or decision dependencies, not external API execution.
+
+### 09. Counterfactual validity boundaries
+
+![CampaignGraphAI: Counterfactual validity boundaries](docs/graphics/google-ads/09-domain-controls.svg)
+
+**What this graphic shows:** Graph dependencies and simulations cannot establish causal uplift. Randomized experiments or suitable quasi-experimental methods are needed for causal validation.
+
+**Reading the diagram:** Unobserved confounders · Attribution lag · Auction changes · Seasonality · Synthetic assumptions. Links are conceptual associations; use the accompanying text for direction and semantics.
+
+### 10. Simulation regression suite
+
+![CampaignGraphAI: Simulation regression suite](docs/graphics/google-ads/10-domain-validation.svg)
+
+**What this graphic shows:** Test reproducibility, budget conservation and numerical sensitivity. Define acceptance criteria before a real integration.
+
+**Reading the diagram:** Fixed seed → zero-change baseline → conservation checks → parameter sweeps → confidence intervals. The flow represents proposed processing or decision dependencies, not external API execution.
