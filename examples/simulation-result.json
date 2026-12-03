@@ -1,0 +1,79 @@
+{
+  "model_version": "synthetic-response-v1",
+  "currency": "USD",
+  "draws": 2000,
+  "seed": 42,
+  "baseline": {
+    "conversions": {
+      "mean": 3186.7036235944684,
+      "p05": 1598.7768832214206,
+      "p95": 5290.243415371613
+    },
+    "revenue": {
+      "mean": 356470.02280901774,
+      "p05": 164547.8336812038,
+      "p95": 618522.3041290753
+    },
+    "contribution": {
+      "mean": 326470.02280901774,
+      "p05": 134547.8336812038,
+      "p95": 588522.3041290753
+    },
+    "roas": {
+      "mean": 11.882334093633926,
+      "p05": 5.484927789373461,
+      "p95": 20.617410137635844
+    }
+  },
+  "proposed": {
+    "conversions": {
+      "mean": 3947.957330645818,
+      "p05": 1927.1717146384256,
+      "p95": 6543.853966280671
+    },
+    "revenue": {
+      "mean": 441595.17049356445,
+      "p05": 201368.08859489867,
+      "p95": 781728.5558650346
+    },
+    "contribution": {
+      "mean": 411595.17049356445,
+      "p05": 171368.08859489867,
+      "p95": 751728.5558650346
+    },
+    "roas": {
+      "mean": 14.719839016452148,
+      "p05": 6.712269619829956,
+      "p95": 26.057618528834485
+    }
+  },
+  "delta": {
+    "conversions": {
+      "mean": 761.2537070513494,
+      "p05": 187.96206418229747,
+      "p95": 1613.807497077495
+    },
+    "revenue": {
+      "mean": 85125.14768454667,
+      "p05": 19405.508146812066,
+      "p95": 184329.15607976945
+    },
+    "contribution": {
+      "mean": 85125.14768454667,
+      "p05": 19405.508146812066,
+      "p95": 184329.15607976945
+    },
+    "roas": {
+      "mean": 2.837504922818222,
+      "p05": 0.6468502715604009,
+      "p95": 6.144305202658979
+    }
+  },
+  "probability_positive_contribution": 0.9885,
+  "assumptions": [
+    "Synthetic, uncalibrated priors; not causal estimates from real data.",
+    "Paired Monte Carlo draws hold latent parameters fixed across worlds.",
+    "Diminishing returns, fatigue, approximate audience overlap and creative/journey multipliers are model assumptions.",
+    "Contribution is revenue minus media spend only; 90% model uncertainty interval is not a confidence interval."
+  ]
+}
