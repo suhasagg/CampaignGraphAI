@@ -449,3 +449,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No actual campaign mutation or claimed lift; test reproducibility and review integrity.
 
 References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Universal Event Tracking](https://learn.microsoft.com/en-us/advertising/guides/universal-event-tracking).
+
+## Amazon / AWS engineering — repository-specific visual gallery
+
+Counterfactual campaign simulation using existing app/models.py, retrieval.py, simulation.py, workflow.py and store.py; no proprietary Amazon bidding model.
+
+Independent proposed adaptations; no live access, internal Amazon architecture, production certification or measured outcomes. Confirm permissions, API version, data terms and marketplace before implementation.
+
+### 01. Sponsored campaign graph
+
+![CampaignGraphAI: Sponsored campaign graph](docs/graphics/amazon-aws/01-sponsored-campaign-graph.svg)
+
+**Concept and step-by-step workflow:** Pin hierarchy and source-qualified product/goal associations, separate observed data from assumptions.
+
+**Diagram reading guide:** Advertiser → Campaign; Campaign → Ad group; Ad group → Advertised ASIN; Campaign → Goal evidence. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Extend typed property graph with Amazon Ads profile, marketplace and report revision.
+
+**Expected outputs, failure handling and validation:** Reject orphan links and incompatible currency; associations are not causal.
+
+### 02. Asynchronous Ads report import
+
+![CampaignGraphAI: Asynchronous Ads report import](docs/graphics/amazon-aws/02-asynchronous-ads-report-import.svg)
+
+**Concept and step-by-step workflow:** Use permitted reporting API; poll within deadline and normalize time, attribution and currency before import.
+
+**Diagram reading guide:** Report request → Poll status; Poll status → Download; Download → Normalize metrics; Normalize metrics → Atomic revision. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Add app/amazon_ads.py read adapter and store.py staging, verify supported report version.
+
+**Expected outputs, failure handling and validation:** Expired URL or partial report retains prior valid snapshot.
+
+### 03. Paired budget simulation
+
+![CampaignGraphAI: Paired budget simulation](docs/graphics/amazon-aws/03-paired-budget-simulation.svg)
+
+**Concept and step-by-step workflow:** Compare baseline and alternatives using shared random draws and explicit response assumptions.
+
+**Diagram reading guide:** Fixed budget → Sponsored Products mix; Fixed budget → Sponsored Brands mix; Sponsored Products mix → Common draws; Sponsored Brands mix → Common draws; Common draws → Modeled delta. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Reuse simulation.py paired Monte Carlo; add campaign-type response parameters and provenance.
+
+**Expected outputs, failure handling and validation:** Test zero-change delta, budget conservation; no live writes.
+
+### 04. Retail inventory sensitivity
+
+![CampaignGraphAI: Retail inventory sensitivity](docs/graphics/amazon-aws/04-retail-inventory-sensitivity.svg)
+
+**Concept and step-by-step workflow:** Vary inventory availability and margin assumptions; distinguish attributed order value from fulfilled profit.
+
+**Diagram reading guide:** Scenario → In-stock case; Scenario → Stockout case; In-stock case → Margin and returns; Stockout case → Margin and returns; Margin and returns → Downside. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Extend scenario schema with independently supplied inventory and return-rate parameters.
+
+**Expected outputs, failure handling and validation:** Reject invalid units; modeled sensitivity is not forecast.
+
+### 05. Campaign evidence fan-in
+
+![CampaignGraphAI: Campaign evidence fan-in](docs/graphics/amazon-aws/05-campaign-evidence-fan-in.svg)
+
+**Concept and step-by-step workflow:** Join required specialists and validate input evidence before deterministic computation and replay.
+
+**Diagram reading guide:** Scenario → Audience evidence; Scenario → Creative and product evidence; Scenario → Governance evidence; Audience evidence → Simulation evaluator; Creative and product evidence → Simulation evaluator; Governance evidence → Simulation evaluator. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Reuse workflow.py native join and evaluator; record report and parameter versions.
+
+**Expected outputs, failure handling and validation:** Missing branch blocks completion; model cannot alter numbers.
+
+### 06. Experiment review
+
+![CampaignGraphAI: Experiment review](docs/graphics/amazon-aws/06-experiment-review.svg)
+
+**Concept and step-by-step workflow:** Review uncertainty and propose controlled validation where feasible; bind review to exact scenario.
+
+**Diagram reading guide:** Modeled comparison → Assumption review; Assumption review → Independent decision; Independent decision → Controlled test proposal; Controlled test proposal → Manual export. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Reuse audit/review ledger and analysis-only export with Amazon campaign IDs.
+
+**Expected outputs, failure handling and validation:** No measured uplift or real mutation; reject stale approval.
+
+References: [Amazon Ads API](https://advertising.amazon.com/about-api) · [Amazon Marketing Cloud](https://advertising.amazon.com/solutions/products/amazon-marketing-cloud).
