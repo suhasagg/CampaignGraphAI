@@ -123,6 +123,12 @@ This is a production-oriented reference implementation, not a certified enterpri
 
 Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed Google Ads adaptation. The following ten diagrams are independent design proposals, not claims of implemented Google connectors or measured performance. Conceptual data inputs: Google Ads campaign reports, GA4 conversion aggregates, BigQuery scenario inputs.
 
+### Adaptation strategy for the current repository
+
+Reuse app/models.py, retrieval.py, simulation.py, workflow.py and store.py. Add a read-only Ads/GA4 ingestion layer and calibrated scenario parameter contract. The existing paired simulator models hypothetical outcomes, not Google's auction or causal lift.
+
+Google integration references: [Google Ads reporting](https://developers.google.com/google-ads/api/docs/reporting/uireports) · [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1). These are proposed adapter contracts; live data access and field compatibility must be validated separately.
+
 ### 01. Scenario compiler
 
 ![CampaignGraphAI: Scenario compiler](docs/graphics/google-ads/01-system-architecture.svg)
@@ -130,6 +136,12 @@ Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed G
 **What this graphic shows:** Pin the baseline revision and validate budget, channel and intervention assumptions. Use identical random draws to compare counterfactual outcomes.
 
 **Reading the diagram:** Baseline campaign → intervention budget → channel constraints → seeded draws → scenario report. The flow represents proposed processing or decision dependencies, not external API execution.
+
+**Step-by-step workflow:** Validate baseline budget, intervention amounts, channel response parameters and entity anchors. Pin a graph revision and seed; compile explicit numeric inputs into paired simulation jobs.
+
+**How to adapt the current repository:** Extend models.py with an Ads scenario input schema and normalized campaign IDs. Keep simulation.py numeric inputs explicit rather than letting the LLM infer spend.
+
+**Outputs, failure handling and validation:** Reject negative budgets, currency mismatch and missing parameters; verify identical inputs and seed yield identical results.
 
 ### 02. Campaign causal-assumption graph
 
@@ -139,6 +151,12 @@ Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed G
 
 **Reading the diagram:** Campaign · Channel · Audience overlap · Creative · Journey · Outcome. Links are conceptual associations; use the accompanying text for direction and semantics.
 
+**Step-by-step workflow:** Connect campaigns to channels, audiences, creatives and journeys; attach evidence and consent constraints. Identify which edges inform assumptions versus metadata relationships.
+
+**How to adapt the current repository:** Reuse the SQLite property graph and retrieval.py bounded traversal. Add source-qualified Ads resource IDs and edge types for reporting context; do not treat links as causal DAG identification.
+
+**Outputs, failure handling and validation:** Test endpoint integrity and provenance; label each response multiplier as assumed, estimated or experimentally measured.
+
 ### 03. Specialist scenario orchestration
 
 ![CampaignGraphAI: Specialist scenario orchestration](docs/graphics/google-ads/03-agent-workflow.svg)
@@ -146,6 +164,12 @@ Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed G
 **What this graphic shows:** Parallel evidence checks and bounded retrieval prepare inputs for deterministic simulation. The language model may explain but must not determine numeric outputs.
 
 **Reading the diagram:** Scenario request → graph specialist / parallel alternative: assumptions specialist / parallel alternative: policy specialist → simulator → evaluator. The flow represents proposed processing or decision dependencies, not external API execution.
+
+**Step-by-step workflow:** Supervisor fans out to audience, campaign, creative/journey and governance specialists. Their distinct state keys join before the simulator; evaluator checks policy and evidence before narrative.
+
+**How to adapt the current repository:** Reuse native LangGraph workflow.py, including list-edge barrier; extend specialists to understand Google channel labels and conversion definitions.
+
+**Outputs, failure handling and validation:** Test missing specialist results, concurrent writes and evaluator rejection; ensure the narrative cannot override numeric output.
 
 ### 04. Paired Monte Carlo model
 
@@ -155,6 +179,12 @@ Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed G
 
 **Reading the diagram:** Common seed → baseline draws / parallel alternative: intervention draws → paired delta → quantiles. The flow represents proposed processing or decision dependencies, not external API execution.
 
+**Step-by-step workflow:** Generate a common set of random draws, evaluate baseline and proposed spend under the same draw, subtract paired outcomes and summarize quantiles of the delta.
+
+**How to adapt the current repository:** Retain simulation.py shared-random-number logic; introduce versioned, calibrated parameters from approved history or experiments only when available.
+
+**Outputs, failure handling and validation:** Check zero-change delta, fixed-seed replay and distribution sensitivity; report intervals as conditional model uncertainty.
+
 ### 05. Spend-response sensitivity
 
 ![CampaignGraphAI: Spend-response sensitivity](docs/graphics/google-ads/05-governance.svg)
@@ -162,6 +192,12 @@ Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed G
 **What this graphic shows:** The simulator uses saturating response and overlap/fatigue assumptions. Stress-test parameters rather than interpreting a synthetic curve as calibrated auction behavior.
 
 **Reading the diagram:** Spend cap → saturation curve → overlap adjustment → fatigue multiplier → modeled conversions. The flow represents proposed processing or decision dependencies, not external API execution.
+
+**Step-by-step workflow:** Translate spend through a saturating response curve, adjust for overlap and fatigue, multiply by assumed conversion/revenue factors and compute modeled ROAS.
+
+**How to adapt the current repository:** Reuse current simulator response functions; add campaign-type-specific parameter sets and disclose assumptions. Do not approximate proprietary Smart Bidding rules as fact.
+
+**Outputs, failure handling and validation:** Sweep response slopes, fatigue and overlap; inspect budget conservation and diminishing marginal return under the chosen model.
 
 ### 06. Scenario verification
 
@@ -171,6 +207,12 @@ Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed G
 
 **Reading the diagram:** Snapshot hash → replay draws → recompute revenue → check citations → approve analysis. The flow represents proposed processing or decision dependencies, not external API execution.
 
+**Step-by-step workflow:** Re-run scenario from stored inputs and revision, reconcile revenue, spend and evidence, then present the result for an independent reviewer.
+
+**How to adapt the current repository:** Reuse store.py history/audit and decision endpoints. Include source-report revisions and assumption IDs in the audit digest; approval remains analysis-only.
+
+**Outputs, failure handling and validation:** Reject stale snapshots and changed inputs; verify reviewer role and no activation call is reachable.
+
 ### 07. Channel budget shift walkthrough
 
 ![CampaignGraphAI: Channel budget shift walkthrough](docs/graphics/google-ads/07-use-case.svg)
@@ -178,6 +220,12 @@ Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed G
 **What this graphic shows:** Illustrative budget redistribution is conditional on explicit response assumptions. Do not equate the modeled result with actual Smart Bidding behavior.
 
 **Reading the diagram:** Search baseline → proposed shift → Performance Max scenario → compare contribution → human review. The flow represents proposed processing or decision dependencies, not external API execution.
+
+**Step-by-step workflow:** Create a hypothetical fixed-total-budget shift from Search to Performance Max; retrieve channel/creative evidence, simulate both allocations and compare modeled contribution and downside.
+
+**How to adapt the current repository:** Map Google campaign IDs and campaign types into existing scenario schema; estimate inputs independently and do not infer auction behavior from campaign labels.
+
+**Outputs, failure handling and validation:** Report spend conservation, paired delta quantiles and assumptions; human decides whether to run a real controlled experiment.
 
 ### 08. Campaign reporting integration
 
@@ -187,6 +235,12 @@ Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed G
 
 **Reading the diagram:** GAQL campaign aggregate → date/currency normalization → BigQuery scenarios → conversion aggregates → scenario store. The flow represents proposed processing or decision dependencies, not external API execution.
 
+**Step-by-step workflow:** Query compatible campaign/day reporting fields, normalize cost_micros to account currency, reconcile conversion windows and align GA4 aggregate metrics. Stage partitioned features before importing.
+
+**How to adapt the current repository:** Add app/google_ads.py and a GA4 reporting adapter as proposed modules; use store.py validated graph imports and maintain separate source metric definitions.
+
+**Outputs, failure handling and validation:** Mock pagination/quota errors; reject mixed currencies, incompatible attribution windows and silently missing conversions.
+
 ### 09. Counterfactual validity boundaries
 
 ![CampaignGraphAI: Counterfactual validity boundaries](docs/graphics/google-ads/09-domain-controls.svg)
@@ -195,6 +249,12 @@ Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed G
 
 **Reading the diagram:** Unobserved confounders · Attribution lag · Auction changes · Seasonality · Synthetic assumptions. Links are conceptual associations; use the accompanying text for direction and semantics.
 
+**Step-by-step workflow:** Identify competing explanations for observed change: seasonality, demand, conversion lag and unobserved auction conditions. Separate scenario estimates from causal evidence.
+
+**How to adapt the current repository:** Keep simulation outputs as model-based decision support. Add an experiment-evidence node type and require randomized or justified quasi-experimental estimates before making causal claims.
+
+**Outputs, failure handling and validation:** Test that reports never label hypothetical uplift as observed; record assumptions, confidence limitations and alternative explanations.
+
 ### 10. Simulation regression suite
 
 ![CampaignGraphAI: Simulation regression suite](docs/graphics/google-ads/10-domain-validation.svg)
@@ -202,3 +262,10 @@ Existing paired Monte Carlo and evidence-grounded campaign scenarios; proposed G
 **What this graphic shows:** Test reproducibility, budget conservation and numerical sensitivity. Define acceptance criteria before a real integration.
 
 **Reading the diagram:** Fixed seed → zero-change baseline → conservation checks → parameter sweeps → confidence intervals. The flow represents proposed processing or decision dependencies, not external API execution.
+
+**Step-by-step workflow:** Run no-op interventions, fixed seeds, extreme budget caps, sensitivity sweeps and review authorization tests. Compare exact numeric output or tolerance-defined values.
+
+**How to adapt the current repository:** Extend tests/ with mocked Ads data and versioned golden scenarios; separate retrieval evaluation from simulation numerical accuracy.
+
+**Outputs, failure handling and validation:** Use budget conservation, determinism, citation completeness and policy rejection as release gates; no measured Ads benchmark claimed.
+
