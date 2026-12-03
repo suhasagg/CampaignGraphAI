@@ -266,3 +266,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Use budget conservation, determinism, citation completeness and policy rejection as release gates; no measured Ads benchmark claimed.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Meta campaign what-if and creative-placement simulation.** Reuse app/models.py, retrieval.py, simulation.py, workflow.py and store.py; add scoped Meta campaign/ad-set/placement reports and explicit response assumptions. Paired simulation is not Meta auction emulation.
+
+All diagrams are independent proposed adaptations, not live Meta integrations, internal Meta architecture, official affiliation or measured outcomes. Verify API version, app review, permissions and platform terms before implementation.
+
+### 01. Campaign ad-set scenario graph
+
+![CampaignGraphAI: Campaign ad-set scenario graph](docs/graphics/meta-facebook/01-campaign-ad-set-scenario-graph.svg)
+
+**Concept and step-by-step workflow:** Pin campaign/ad-set hierarchy, shared creative and placement relationships. Label outcome evidence separately from assumed response coefficients.
+
+**Diagram reading guide:** Campaign objective → Ad set A; Campaign objective → Ad set B; Ad set A → Creative; Ad set B → Creative; Creative → Placement; Campaign objective → Outcome evidence. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Extend existing property graph and scenario schema with account/ad-set IDs and source-qualified placement metadata.
+
+**Expected outputs, failure handling and validation:** Validate hierarchy, spend scope and evidence; associations are not learned causal edges.
+
+### 02. Budget redistribution compiler
+
+![CampaignGraphAI: Budget redistribution compiler](docs/graphics/meta-facebook/02-budget-redistribution-compiler.svg)
+
+**Concept and step-by-step workflow:** Convert explicit proposed allocation into a typed scenario, check budget constraints and currency, pin revision and seed, then dispatch numerical simulator.
+
+**Diagram reading guide:** Baseline ad-set budgets → Proposed allocation → Conservation check → Fixed seed → Scenario run. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse models.py and simulation.py; add campaign vs ad-set budget distinction and placement response inputs.
+
+**Expected outputs, failure handling and validation:** Reject negative allocation, mixed currency and missing assumptions; no Ads Manager mutation.
+
+### 03. Paired placement response model
+
+![CampaignGraphAI: Paired placement response model](docs/graphics/meta-facebook/03-paired-placement-response-model.svg)
+
+**Concept and step-by-step workflow:** Evaluate both mixes on identical draws, account for explicit saturation/fatigue and overlap assumptions, summarize modeled contribution quantiles.
+
+**Diagram reading guide:** Shared random draws → Baseline placement mix; Shared random draws → Proposed placement mix; Baseline placement mix → Paired outcome delta; Proposed placement mix → Paired outcome delta. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse paired Monte Carlo simulator; introduce versioned Meta placement parameters estimated only from approved data or controlled tests.
+
+**Expected outputs, failure handling and validation:** Zero change yields zero delta; no claim to model proprietary delivery optimization.
+
+### 04. Four-specialist scenario join
+
+![CampaignGraphAI: Four-specialist scenario join](docs/graphics/meta-facebook/04-four-specialist-scenario-join.svg)
+
+**Concept and step-by-step workflow:** Dispatch four documented specialists and wait for all required outputs before deterministic simulation. Evaluate citations and policy before narrative.
+
+**Diagram reading guide:** Scenario request → Audience evidence; Scenario request → Campaign evidence; Scenario request → Creative and journey; Scenario request → Governance evidence; Audience evidence → Simulation and evaluator; Campaign evidence → Simulation and evaluator; Creative and journey → Simulation and evaluator; Governance evidence → Simulation and evaluator. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse workflow.py fan-out/fan-in and store audit; extend source context for Facebook/Instagram placements.
+
+**Expected outputs, failure handling and validation:** Test concurrent state writes and missing branch; LLM cannot alter modeled metrics.
+
+### 05. Insights reporting normalization
+
+![CampaignGraphAI: Insights reporting normalization](docs/graphics/meta-facebook/05-insights-reporting-normalization.svg)
+
+**Concept and step-by-step workflow:** Retrieve allowed aggregate fields; separate action types and attribution windows, reconcile spend/value and report date before building assumptions.
+
+**Diagram reading guide:** Meta Insights report → Attribution setting → Currency and day grain → Versioned assumptions → Scenario inputs. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Implement app/meta_ads.py as proposed read adapter and staging schema; keep observed metrics distinct from simulated outputs.
+
+**Expected outputs, failure handling and validation:** Reject incompatible attribution settings and missing action definitions; test pagination and quota handling.
+
+### 06. Creative fatigue sensitivity
+
+![CampaignGraphAI: Creative fatigue sensitivity](docs/graphics/meta-facebook/06-creative-fatigue-sensitivity.svg)
+
+**Concept and step-by-step workflow:** Vary explicit response/fatigue inputs on identical budget and seed, compare modeled downside and identify fragile recommendations.
+
+**Diagram reading guide:** Independent evaluation dimensions: Frequency assumption; Placement saturation; Response slope; Creative reuse; Audience overlap; Value per conversion. No measured values are implied.
+
+**How to adapt the current repository:** Reuse simulator response functions and scenario stress tests; store assumption provenance and bounds.
+
+**Expected outputs, failure handling and validation:** Frequency association alone does not prove fatigue; report conditional sensitivities, not observed uplift.
+
+### 07. Analysis review lifecycle
+
+![CampaignGraphAI: Analysis review lifecycle](docs/graphics/meta-facebook/07-analysis-review-lifecycle.svg)
+
+**Concept and step-by-step workflow:** Recompute numeric results and verify source revision, then bind reviewer decision to exact scenario. Export a hypothesis for a controlled experiment.
+
+**Diagram reading guide:** Scenario compiled → Simulation replayed → Evidence checked → Independent decision → Manual experiment proposal. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse current run history and decision endpoints; add Meta campaign reference to analysis-only export.
+
+**Expected outputs, failure handling and validation:** Reject stale revision and self-approval; no campaign activation or bid change.
+
+### 08. Counterfactual validation matrix
+
+![CampaignGraphAI: Counterfactual validation matrix](docs/graphics/meta-facebook/08-counterfactual-validation-matrix.svg)
+
+**Concept and step-by-step workflow:** Compare known synthetic fixtures, sweep response parameters and explicitly separate causal experiment evidence from scenario estimates.
+
+**Diagram reading guide:** Independent evaluation dimensions: Budget conservation; Fixed seed; No-op delta; Parameter sensitivity; Attribution limitations; Review integrity. No measured values are implied.
+
+**How to adapt the current repository:** Extend existing simulation tests with mocked Insights report fixtures and placement fields.
+
+**Expected outputs, failure handling and validation:** No actual ROAS uplift claimed; require controlled experiment or justified causal method for causal conclusions.
+
+Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Insights API](https://developers.facebook.com/docs/marketing-api/insights/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/).
