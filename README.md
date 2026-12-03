@@ -115,9 +115,6 @@ examples/          Sample scenario and import
 docs/              Architecture and operating guidance
 ```
 
-## Limitations and verification
-
-This is a production-oriented reference implementation, not a certified enterprise deployment. No actual Adobe credentials or real campaign data are included. Simulation parameters are hypothetical, not calibrated; causal effects are not identified. Graph retrieval uses an in-process graph snapshot and TF-IDF, with optional remote embedding retrieval for small graphs (up to 256 nodes); the full graph is bounded but not intended for large-scale CDP workloads. The agents are specialized deterministic workflows by default, not unrestricted autonomous LLM agents. Optional remote LLM text is not guaranteed factually entailed by cited evidence. Review policy is illustrative and fixed in code. Production authentication, rate limiting, data retention, monitoring, secrets management, load testing, calibrated causal inference and integration validation remain required. Local verification: core tests executed; native LangGraph/API tests skipped in the authoring environment because the dependency was unavailable. CI is configured to run these once dependencies are installed.
 
 ## Google Ads engineering — repository-specific visual design gallery
 
