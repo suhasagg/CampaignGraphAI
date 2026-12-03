@@ -369,3 +369,83 @@ All diagrams are independent proposed adaptations, not live Meta integrations, i
 **Expected outputs, failure handling and validation:** No actual ROAS uplift claimed; require controlled experiment or justified causal method for causal conclusions.
 
 Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Insights API](https://developers.facebook.com/docs/marketing-api/insights/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/).
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Microsoft Advertising counterfactual planning.** Reuse app/models.py, retrieval.py, simulation.py, workflow.py and store.py. Add permitted campaign/ad-group/keyword/goal reports and explicit response assumptions; simulation is not proprietary bidding or causal measurement.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Microsoft campaign dependency graph
+
+![CampaignGraphAI: Microsoft campaign dependency graph](docs/graphics/microsoft-azure/01-microsoft-campaign-dependency-graph.svg)
+
+**Concept and step-by-step workflow:** Model campaign hierarchy and source-qualified conversion goal associations. Separate reporting evidence from hypothetical response coefficients and pin graph revision.
+
+**Diagram reading guide:** Campaign → Ad group; Ad group → Keyword or asset; Campaign → Conversion goal; Conversion goal → Reporting evidence. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing property graph and scenario schema with Microsoft Advertising resource IDs and goal definitions; keep bounded traversal.
+
+**Expected outputs, failure handling and validation:** Reject orphan resources and incompatible goal/report mapping; metadata links are not causal edges.
+
+### 02. Asynchronous reporting import
+
+![CampaignGraphAI: Asynchronous reporting import](docs/graphics/microsoft-azure/02-asynchronous-reporting-import.svg)
+
+**Concept and step-by-step workflow:** Request permitted report, poll within bounded deadline, parse downloaded rows and normalize account currency, time aggregation and conversion columns; validate completeness before commit.
+
+**Diagram reading guide:** Report request → Poll report status; Poll report status → Download approved report; Download approved report → Normalize metrics; Normalize metrics → Versioned snapshot. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Implement proposed app/microsoft_ads.py Reporting adapter and staging contract; use store.py validated snapshot import and safe retry for reads.
+
+**Expected outputs, failure handling and validation:** Partial or expired report cannot advance revision; test duplicate rows, quota and mismatched currency.
+
+### 03. Budget scenario compiler
+
+![CampaignGraphAI: Budget scenario compiler](docs/graphics/microsoft-azure/03-budget-scenario-compiler.svg)
+
+**Concept and step-by-step workflow:** Create explicit fixed-total-budget alternative across eligible campaign types, validate nonnegative spend and pin common seed. Use approved parameter assumptions only.
+
+**Diagram reading guide:** Baseline allocation → Proposed Search allocation; Baseline allocation → Proposed PMax allocation; Proposed Search allocation → Budget conservation; Proposed PMax allocation → Budget conservation; Budget conservation → Paired simulation. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse simulation.py paired Monte Carlo and models.py scenario inputs; extend campaign-type response parameters without modeling Microsoft's internal auction.
+
+**Expected outputs, failure handling and validation:** No-op delta zero, spend conserved; no live budget change.
+
+### 04. Conversion goal scenario sensitivity
+
+![CampaignGraphAI: Conversion goal scenario sensitivity](docs/graphics/microsoft-azure/04-conversion-goal-scenario-sensitivity.svg)
+
+**Concept and step-by-step workflow:** Keep goal definitions distinct, align attribution and value assumptions, run comparable scenario outputs only if metrics support comparison. Show uncertainty.
+
+**Diagram reading guide:** Pinned scenario → Conversion definition A; Pinned scenario → Conversion definition B; Conversion definition A → Comparable value assumptions; Conversion definition B → Comparable value assumptions; Comparable value assumptions → Modeled delta. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse response and sensitivity functions; add explicit goal-level parameter provenance and distinguish AllConversions versus selected conversion columns.
+
+**Expected outputs, failure handling and validation:** Reject incompatible denominators; no observed ROAS or causal lift claim.
+
+### 05. Four-specialist scenario workflow
+
+![CampaignGraphAI: Four-specialist scenario workflow](docs/graphics/microsoft-azure/05-four-specialist-scenario-workflow.svg)
+
+**Concept and step-by-step workflow:** Run required existing specialist roles on pinned graph, validate all outputs before deterministic simulation and replay. Diagram groups creative/governance for readability.
+
+**Diagram reading guide:** Scenario goal → Audience context; Scenario goal → Campaign evidence; Scenario goal → Creative and governance; Audience context → Evaluator and synthesis; Campaign evidence → Evaluator and synthesis; Creative and governance → Evaluator and synthesis. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse workflow.py native fan-in and evaluator; extend typed evidence with report request/version IDs, keeping model unable to alter numeric outputs.
+
+**Expected outputs, failure handling and validation:** Test missing required role and stale report; bounded retry or abstain.
+
+### 06. Counterfactual experiment handoff
+
+![CampaignGraphAI: Counterfactual experiment handoff](docs/graphics/microsoft-azure/06-counterfactual-experiment-handoff.svg)
+
+**Concept and step-by-step workflow:** Review modeled contribution quantiles and downside, distinguish hypothetical estimates from experiment evidence, bind independent decision to exact scenario and propose a controlled test.
+
+**Diagram reading guide:** Paired scenario results → Review assumptions; Review assumptions → Independent decision; Independent decision → Controlled test proposal; Controlled test proposal → Manual export. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse store.py audit/review endpoints; add Microsoft campaign identifiers and experiment evidence fields only when supported.
+
+**Expected outputs, failure handling and validation:** No actual campaign mutation or claimed lift; test reproducibility and review integrity.
+
+References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Universal Event Tracking](https://learn.microsoft.com/en-us/advertising/guides/universal-event-tracking).
