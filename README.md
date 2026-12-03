@@ -529,3 +529,83 @@ Independent proposed adaptations; no live access, internal Amazon architecture, 
 **Expected outputs, failure handling and validation:** No measured uplift or real mutation; reject stale approval.
 
 References: [Amazon Ads API](https://advertising.amazon.com/about-api) · [Amazon Marketing Cloud](https://advertising.amazon.com/solutions/products/amazon-marketing-cloud).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Streaming advertising and title-promotion counterfactual analysis.** Reuse app/models.py, retrieval.py, simulation.py, workflow.py and store.py. Separate Netflix-as-advertiser title promotion from hypothetical streaming ad inventory planning.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Title promotion campaign graph
+
+![CampaignGraphAI: Title promotion campaign graph](docs/graphics/netflix/01-title-promotion-campaign-graph.svg)
+
+**Concept and step-by-step architecture:** Map a fictional launch title, eligible markets, assets and spend to explicit outcome definitions. Observations and modeled response coefficients are distinct graph properties.
+
+**Diagram reading guide:** Title launch → Market plan; Title launch → Promotional creative; Market plan → Channel allocation; Promotional creative → Channel allocation; Channel allocation → Outcome evidence. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend typed property graph with title, territory, creative version and marketing objective. Add synthetic report adapter, not an internal Netflix campaign connector.
+
+**Expected outputs, failure handling and validation:** Validate territory, currency and attribution; no causal conclusion from hierarchy.
+
+### 02. Streaming ad inventory scenario
+
+![CampaignGraphAI: Streaming ad inventory scenario](docs/graphics/netflix/02-streaming-ad-inventory-scenario.svg)
+
+**Concept and step-by-step architecture:** Construct supplied inventory and eligible impression assumptions, enforce frequency constraints as model inputs and evaluate delivery under explicit demand and fill scenarios.
+
+**Diagram reading guide:** Hypothetical ad breaks → Eligible impressions; Eligible impressions → Frequency constraints; Frequency constraints → Allocation assumptions; Allocation assumptions → Modeled delivery. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend scenario schema and simulator with inventory/fill assumptions where implemented, validate units before execution; keep title marketing scenario separate.
+
+**Expected outputs, failure handling and validation:** No access to ad server or private member events; reject negative inventory and invalid probabilities.
+
+### 03. Paired launch budget simulation
+
+![CampaignGraphAI: Paired launch budget simulation](docs/graphics/netflix/03-paired-launch-budget-simulation.svg)
+
+**Concept and step-by-step architecture:** Compare alternate launch allocations under equal budget and shared random draws, model stated saturation and uncertainty, report paired quantiles.
+
+**Diagram reading guide:** Fixed baseline budget → Market A allocation; Fixed baseline budget → Market B allocation; Market A allocation → Shared draws; Market B allocation → Shared draws; Shared draws → Modeled contribution delta. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse simulation.py paired Monte Carlo and scenario compiler; introduce market-specific response parameters and source provenance.
+
+**Expected outputs, failure handling and validation:** Test no-op delta, deterministic seed and spend conservation; no measured subscriber lift.
+
+### 04. Creative and inventory sensitivity
+
+![CampaignGraphAI: Creative and inventory sensitivity](docs/graphics/netflix/04-creative-and-inventory-sensitivity.svg)
+
+**Concept and step-by-step architecture:** Perturb explicitly declared assumptions and distinguish launch marketing efficiency from ad-inventory supply economics. Report only comparable metrics within each scenario type.
+
+**Diagram reading guide:** Pinned launch scenario → Lower artwork response; Pinned launch scenario → Lower ad inventory; Pinned launch scenario → Higher acquisition cost; Lower artwork response → Downside range; Lower ad inventory → Downside range; Higher acquisition cost → Downside range. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse sensitivity functions; add separate typed scenario families with explicit units and guardrails.
+
+**Expected outputs, failure handling and validation:** Reject incompatible metric combinations; conditional model not a calibrated forecast.
+
+### 05. Campaign evidence synchronization
+
+![CampaignGraphAI: Campaign evidence synchronization](docs/graphics/netflix/05-campaign-evidence-synchronization.svg)
+
+**Concept and step-by-step architecture:** Dispatch existing specialist roles on pinned graph, wait for required evidence, verify scenario assumptions and replay simulator before narrative.
+
+**Diagram reading guide:** Campaign question → Audience evidence; Campaign question → Creative evidence; Campaign question → Market and policy evidence; Audience evidence → Numerical replay and evaluator; Creative evidence → Numerical replay and evaluator; Market and policy evidence → Numerical replay and evaluator. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse workflow.py join and evaluator; record source revision, title ID and scenario family. Keep model unable to override numerical result.
+
+**Expected outputs, failure handling and validation:** Missing branch blocks full answer; stale report triggers bounded retry or abstention.
+
+### 06. Experiment design handoff
+
+![CampaignGraphAI: Experiment design handoff](docs/graphics/netflix/06-experiment-design-handoff.svg)
+
+**Concept and step-by-step architecture:** Review uncertainty, identify differences in title availability, artwork exposure and market baseline; propose appropriately randomized study and predeclared guardrails.
+
+**Diagram reading guide:** Modeled result → Confounder review; Confounder review → Independent reviewer; Independent reviewer → Controlled test proposal; Controlled test proposal → Manual export. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse review ledger and scenario digest, add experiment proposal schema and analysis-only export.
+
+**Expected outputs, failure handling and validation:** No live campaign mutation, real traffic or statistical significance claim.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/engineering-to-scale-paid-media-campaigns-84ba018fb3fa). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
